@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>X DKV 1 — Creative Class Portal</title>
+<meta name="theme-color" content="#242442">
+<meta name="description" content="Portal kelas X DKV 1 — jadwal, pengumuman, tugas, siswa, dan galeri kelas.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
 <style>
 :root{--navy:#242442;--purple:#8878c8;--muted:#89879b;--line:#ece9f3;--bg:#f5f3fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#29273f;font-family:Inter,system-ui,Arial,sans-serif}
@@ -62,4 +68,12 @@ $('content').onclick=e=>{let g=e.target.closest('[data-go]'),a=e.target.closest(
 $('adminBtn').onclick=()=>{if(admin)return;modal('Admin Login',`<p class="muted">Masuk untuk mengelola konten kelas.</p><label>Password demo</label><input name="password" type="password" required placeholder="Masukkan password">`,f=>{if(f.get('password')==='dkv123'){admin=true;render()}else alert('Password salah. Password demo: dkv123')})};
 $('logout').onclick=()=>{admin=false;render()};$('modal').onclick=e=>{if(e.target===$('modal'))close()};render();
 })();
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.log("SW registration failed:", err));
+  });
+}
+</script>
+</body></html>
